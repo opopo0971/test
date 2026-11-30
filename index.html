@@ -2,7 +2,7 @@
 <html lang="ko"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>음식</title>
+<title>나의 웹사이트</title>
 <style>
 body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;background:#fafafa;color:#222;line-height:1.6}
 main{max-width:760px;margin:0 auto;padding:24px 16px}
@@ -155,37 +155,40 @@ html.st-dark img,html.st-dark video,html.st-dark iframe,html.st-dark canvas{filt
 <body>
 <nav class="st-nav" data-studio="nav">
   <div class="st-nav-in">
-    <a class="st-nav-a" href="index.html">홈</a>
-    <a class="st-nav-a is-on" href="food.html">음식</a>
+    <a class="st-nav-a is-on" href="index.html">홈</a>
+    <a class="st-nav-a" href="food.html">음식</a>
     <a class="st-nav-a" href="menu.html">급식실</a>
   </div>
   <button class="st-btn" type="button" data-st="dark">🌙 다크 모드</button>
 </nav>
 
 <main>
-  
-  
+<h1 class="st-h">급식 평가</h1>
+<p class="st-p">급식에 별점을 남겨 평가를 해주세요</p>
 </main>
 <div class="st-dset">
-  <form class="st-sec st-dform" data-st="dform" data-tab="방명록" data-api="https://script.google.com/macros/s/AKfycbw9f6ucKISph-kGo4wJLLsLsQMaqJ5rgYTvjvGuycfYbVezP68iD2ER-2Yj5knOJwgufQ/exec">
-    <h2 class="st-h">먹고 싶은 음식 남기기</h2>
-    <label class="st-fl"><span>이름</span><input name="이름" required="" placeholder="예: 민수" type="text" maxlength="100"></label>
-    <label class="st-fl"><span>내용</span><textarea name="내용" required="" placeholder="하고 싶은 말을 남겨요" maxlength="500"></textarea></label>
+  <form class="st-sec st-dform" data-st="dform" data-tab="평점" data-api="https://script.google.com/macros/s/AKfycbw9f6ucKISph-kGo4wJLLsLsQMaqJ5rgYTvjvGuycfYbVezP68iD2ER-2Yj5knOJwgufQ/exec">
+    <h2 class="st-h">별점 남기기</h2>
+    <label class="st-fl"><span>음식 이름</span><input name="항목" required="" type="text" maxlength="100"></label>
+    <label class="st-fl"><span>별점</span><select name="별점" required="" data-kind="rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★☆ (4)</option><option value="3">★★★☆☆ (3)</option><option value="2">★★☆☆☆ (2)</option><option value="1">★☆☆☆☆ (1)</option></select></label>
+    <label class="st-fl"><span>한 줄 평</span><input name="한 줄 평" type="text" maxlength="100"></label>
     <button class="st-btn st-sub" type="submit">저장하기</button>
     <p class="st-fmsg" aria-live="polite"></p>
   </form>
-  <section class="st-sec st-dlist" data-st="dlist" data-tab="방명록" data-api="https://script.google.com/macros/s/AKfycbw9f6ucKISph-kGo4wJLLsLsQMaqJ5rgYTvjvGuycfYbVezP68iD2ER-2Yj5knOJwgufQ/exec" data-show="이름,내용,createdAt" data-view="bubble" data-sort="createdAt" data-desc="1" data-limit="20" data-search="">
+  <section class="st-sec st-dlist" data-st="dlist" data-tab="평점" data-api="https://script.google.com/macros/s/AKfycbw9f6ucKISph-kGo4wJLLsLsQMaqJ5rgYTvjvGuycfYbVezP68iD2ER-2Yj5knOJwgufQ/exec" data-show="항목,별점,한 줄 평,createdAt" data-view="card" data-sort="createdAt" data-desc="1" data-limit="20" data-stars="별점">
     <div class="st-dl-top">
-      <h2 class="st-h">친구들이 남긴 글</h2>
+      <h2 class="st-h">평가 음식</h2>
       <button class="st-dl-rf" type="button">↻ 새로고침</button>
     </div>
     <div class="st-dl-out" aria-live="polite"></div>
   </section>
-  <section class="st-sec st-dstat" data-st="dstat" data-tab="방명록" data-api="https://script.google.com/macros/s/AKfycbw9f6ucKISph-kGo4wJLLsLsQMaqJ5rgYTvjvGuycfYbVezP68iD2ER-2Yj5knOJwgufQ/exec" data-calc="count" data-unit="개">
-    <h2 class="st-h">지금까지 남긴 글</h2>
+  <section class="st-sec st-dstat" data-st="dstat" data-tab="평점" data-api="https://script.google.com/macros/s/AKfycbw9f6ucKISph-kGo4wJLLsLsQMaqJ5rgYTvjvGuycfYbVezP68iD2ER-2Yj5knOJwgufQ/exec" data-calc="avg" data-field="별점" data-group="항목" data-unit="점">
+    <h2 class="st-h">항목별 평균 별점</h2>
     <div class="st-ds-out" aria-live="polite"></div>
   </section>
 </div>
+
+
 
 <script data-studio="js">
 (function () {
